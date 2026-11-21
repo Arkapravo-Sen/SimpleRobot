@@ -26,6 +26,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+		'wheel_controller = simple_robot_description.wheel_controller:main',
         ],
     },
 )

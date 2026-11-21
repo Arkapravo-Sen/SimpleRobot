@@ -63,9 +63,21 @@ def generate_launch_description():
         output='screen'
     )
 
+    # Bridge ROS topics to Gazebo transport
+    bridge_node = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=[
+            '/wheel_1/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double',
+            '/wheel_2/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double',
+        ],
+        output='screen'
+    )
+
     return LaunchDescription([
         robot_state_publisher_node,
         joint_state_publisher_node,
         gazebo_server,
         urdf_spawn_node,
+        bridge_node,
     ])
