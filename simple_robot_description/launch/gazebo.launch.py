@@ -63,13 +63,13 @@ def generate_launch_description():
         output='screen'
     )
 
-    # Bridge ROS topics to Gazebo transport
+    # Bridge ROS topics to Gazebo transport for Differential Drive
     bridge_node = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
         arguments=[
-            '/wheel_1/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double',
-            '/wheel_2/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double',
+            '/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist',
+            '/odom@nav_msgs/msg/Odometry@gz.msgs.Odometry',
         ],
         output='screen'
     )

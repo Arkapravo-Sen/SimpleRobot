@@ -1,55 +1,45 @@
-<robot name="SimpleRobot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-<xacro:property name="body_color" value="Gazebo/Silver"/>
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-<gazebo>
-  <!-- Left Wheel Joint Controller -->
-  <plugin filename="libgz-sim-joint-controller-system.so" name="gz::sim::systems::JointController">
-    <joint_name>Revolute 5</joint_name>
-    <initial_velocity>0.0</initial_velocity>
-    <topic>wheel_1/cmd_vel</topic>
-  </plugin>
+  <!-- Gazebo Reference for base_link -->
+  <gazebo reference="base_link">
+    <material>Gazebo/Grey</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>true</self_collide>
+    <gravity>true</gravity>
+  </gazebo>
 
-  <!-- Right Wheel Joint Controller -->
-  <plugin filename="libgz-sim-joint-controller-system.so" name="gz::sim::systems::JointController">
-    <joint_name>Revolute 6</joint_name>
-    <initial_velocity>0.0</initial_velocity>
-    <topic>wheel_2/cmd_vel</topic>
-  </plugin>
-</gazebo>
+  <!-- Differential Drive Plugin for Gazebo Harmonic -->
+  <gazebo>
+    <plugin filename="libgz-sim-diff-drive-system.so" name="gz::sim::systems::DiffDrive">
+      
+      <!-- Left Side Wheels -->
+      <left_joint>Revolute 5</left_joint>
+      <left_joint>Revolute 6</left_joint>
 
-<gazebo reference="base_link">
-<material>${body_color}</material>
-<mu1>0.2</mu1>
-<mu2>0.2</mu2>
-<self_collide>true</self_collide>
-<gravity>true</gravity>
-</gazebo>
+      <!-- Right Side Wheels -->
+      <right_joint>Revolute 7</right_joint>
+      <right_joint>Revolute 8</right_joint>
 
-<gazebo reference="Wheel_1">
-<material>${body_color}</material>
-<mu1>0.2</mu1>
-<mu2>0.2</mu2>
-<self_collide>true</self_collide>
-</gazebo>
+      <!-- Robot Physical Parameters (adjust values based on your CAD measurements) -->
+      <wheel_separation>0.12</wheel_separation>
+      <wheel_radius>0.02</wheel_radius>
 
-<gazebo reference="Wheel__1__1">
-<material>${body_color}</material>
-<mu1>0.2</mu1>
-<mu2>0.2</mu2>
-<self_collide>true</self_collide>
-</gazebo>
+      <!-- Limits -->
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <min_linear_acceleration>-1.0</min_linear_acceleration>
+      <max_angular_acceleration>2.0</max_angular_acceleration>
+      <min_angular_acceleration>-2.0</min_angular_acceleration>
 
-<gazebo reference="Wheel__2__1">
-<material>${body_color}</material>
-<mu1>0.2</mu1>
-<mu2>0.2</mu2>
-<self_collide>true</self_collide>
-</gazebo>
+      <!-- Topics -->
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </gazebo>
 
-<gazebo reference="Wheel__3__1">
-<material>${body_color}</material>
-<mu1>0.2</mu1>
-<mu2>0.2</mu2>
-<self_collide>true</self_collide>
-</gazebo>
 </robot>
