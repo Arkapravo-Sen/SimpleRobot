@@ -1,27 +1,33 @@
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Float64
+from geometry_msgs.msg import Twist
 
-class WheelController(Node):
+class RobotMoveController(Node):
     def __init__(self):
-        super().__init__('wheel_controller')
-        self.left_pub = self.create_publisher(Float64, '/wheel_1/cmd_vel', 10)
-        self.right_pub = self.create_publisher(Float64, '/wheel_2/cmd_vel', 10)
-        self.timer = self.create_timer(0.1, self.timer_callback)
-        self.get_logger().info('Individual Wheel Controller Initialized.')
-
-    def timer_callback(self):
-        msg_left = Float64()
-        msg_right = Float64()
-        msg_left.data = 1.0   # Speed for Wheel 1
-        msg_right.data = -1.0 # Speed for Wheel 2
+        super().__init__('robot_move_controller')
         
-        self.left_pub.publish(msg_left)
-        self.right_pub.publish(msg_right)
+        # Create a publisher for geometry_msgs/msg/Twist on the /cmd_vel topic
+        self.publisher_ = self.create_publisher(Twist, '/cmd_vel', 10)
+        
+        # Timer to run the control loop 10 times a second (0.1 seconds)
+        self.timer = self.create_timer(0.1, self.control_loop)
+        
+        self.get_logger().info('Robot Move Controller Initialized. Starting movement sequence...')
+
+    def control_loop(self):
+        msg = Twist()
+        
+        # Example: Drive forward at 0.3 m/s and turn gently at 0.2 rad/s
+        msg.linear.x = 0.3
+        msg.angular.z = 0.2
+        
+        # Publish the velocity command
+        self.publisher_.publish(msg)
 
 def main(args=None):
     rclpy.init(args=args)
-    node = WheelController()
+    node = RobotMoveController()
+    
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:
